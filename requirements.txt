@@ -1,0 +1,13 @@
+torch>=2.1.0
+torchaudio>=2.1.0
+numpy>=1.24.0
+soundfile>=0.12.0
+PyYAML>=6.0
+huggingface_hub>=0.19.0
+
+# ToucanTTS / articulatory frontend dependencies
+dotwiz>=0.4.0
+transphone>=1.5.0
+dragonmapper>=0.3.0
+pypinyin>=0.50.0
+pykakasi>=2.2.0

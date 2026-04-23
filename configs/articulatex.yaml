@@ -1,0 +1,87 @@
+data:
+  sample_rate: 16000
+  max_audio_sec: 4
+  max_inference_sec: 12
+  articulatory_dim: 64
+  parallel_pair_file: configs/parallel_pair.txt
+  num_workers: 4
+  pin_memory: true
+
+
+s2a_encoder:
+  hidden_dim: 128
+  num_conformer_blocks: 4
+  sparse_transformer_layers: 3
+  num_heads: 4
+  lora_rank: 4
+  ff_mult: 4
+  conformer_kernel_size: 31
+  dropout: 0.1
+  apply_lora: false
+  downsample_preset: "64x"
+
+
+training:
+  optimizer: adam
+  lr: 1.0e-3
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 1.0e-6
+
+  scheduler: cosine_annealing
+  T_max: 50
+  eta_min: 1.0e-6
+
+  batch_size: 64
+  num_epochs: 50
+  gradient_accumulation_steps: 1
+  gradient_clip_max_norm: 1.0
+
+  distributed: true
+  backend: nccl
+  find_unused_parameters: false
+
+  mixed_precision: true
+
+  ema:
+    enabled: true
+    decay: 0.999
+
+  seed: 42
+
+
+loss:
+  mae_weight: 1.0
+  masked_pred_weight: 0.1
+  duration_weight: 0.1
+  mask_ratio: 0.15
+
+a2mel:
+  repo_id: "Flux9665/ToucanTTS"
+  tts_filename: "ToucanTTS.pt"
+  vocoder_filename: "Vocoder.pt"
+  language: "eng"
+  duration_scaling: 1.0
+  pitch_variance: 1.0
+  energy_variance: 1.0
+  prosody_creativity: 0.1
+
+vocoder:
+  type: hifigan
+  sample_rate: 24000
+
+postnet:
+  enabled: false
+
+logging:
+  log_dir: ./runs
+  experiment_name: articulatex_s2a
+  log_interval: 50
+  audio_log_interval: 500
+  minibatch_stats_interval: 20
+
+checkpoint:
+  save_dir: ./checkpoints
+  save_interval: 5000
+  keep_top_k: 5
+  resume: null

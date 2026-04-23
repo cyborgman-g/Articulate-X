@@ -1,0 +1,5 @@
+path/to/german/audio/001.wav path/to/parallel-english/audio/001.wav [english text of the audio]
+path/to/german/audio/002.wav path/to/parallel-english/audio/002.wav [english text of the audio]
+path/to/german/audio/003.wav path/to/parallel-english/audio/003.wav [english text of the audio]
+path/to/german/audio/004.wav path/to/parallel-english/audio/004.wav [english text of the audio]
+path/to/german/audio/005.wav path/to/parallel-english/audio/005.wav [english text of the audio]
